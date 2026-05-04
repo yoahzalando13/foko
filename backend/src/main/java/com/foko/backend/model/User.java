@@ -1,0 +1,67 @@
+package com.foko.backend.model;
+
+import jakarta.persistence.*;
+import com.foko.backend.model.UserConnexion;
+
+@Entity
+@Table(name = "user")
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nomUser;
+    private String prenomUser;
+    private int ageUser;
+
+    @OneToOne
+    @MapsId
+    @JoinColumn(name = "id")
+    private UserConnexion userConnexion;
+
+
+
+    public User() {}
+
+    // getters & setters ici
+    public Long getId() {
+    return id;
+}
+
+public void setId(Long id) {
+    this.id = id;
+}
+
+public String getNomUser() {
+    return nomUser;
+}
+
+public void setNomUser(String nomUser) {
+    this.nomUser = nomUser;
+}
+
+public String getPrenomUser() {
+    return prenomUser;
+}
+
+public void setPrenomUser(String prenomUser) {
+    this.prenomUser = prenomUser;
+}
+
+public int getAgeUser() {
+    return ageUser;
+}
+
+public void setAgeUser(int ageUser) {
+    this.ageUser = ageUser;
+}
+
+public UserConnexion getUserConnexion() {
+    return userConnexion;
+}
+
+public void setUserConnexion(UserConnexion userConnexion) {
+    this.userConnexion = userConnexion;
+}
+}

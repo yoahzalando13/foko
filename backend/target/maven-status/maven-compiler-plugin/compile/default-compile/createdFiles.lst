@@ -1,0 +1,13 @@
+com\foko\backend\BackendApplication.class
+com\foko\backend\service\AuthService.class
+com\foko\backend\model\User.class
+com\foko\backend\repository\UserRepository.class
+com\foko\backend\security\JwtService.class
+com\foko\backend\service\UserService.class
+com\foko\backend\dto\LoginRequest.class
+com\foko\backend\dto\AuthResponse.class
+com\foko\backend\service\impl\AuthServiceImpl.class
+com\foko\backend\repository\UserConnexionRepository.class
+com\foko\backend\model\UserConnexion.class
+com\foko\backend\controller\AuthController.class
+com\foko\backend\security\SecurityConfig.class
