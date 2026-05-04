@@ -30,11 +30,17 @@ export async function loginUser(data) {
 
   return response.json();
 }
+
+
 export async function formUser(data) {
+
+  const token = localStorage.getItem("token");
+  console.log("Token retrieved from localStorage:", token);
   const response = await fetch("http://localhost:8080/auth/user", {
     method: "POST",
     headers: { 
       "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
     },
     body: JSON.stringify({
       nomUser: data.nomUser,
@@ -46,6 +52,29 @@ export async function formUser(data) {
   if (!response.ok) {
     throw new Error("Form submission failed");
   }
+  return response.json();
+}
 
+export async function getUserDetails(data) {
+  const token = localStorage.getItem("token");
+  console.log("Token retrieved from localStorage:", token);
+  const response = await fetch(`http://localhost:8080/auth/user-detail`, {
+    method: "POST",
+    headers: { 
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    },
+    body: JSON.stringify({
+      couleurPreferer: data.couleurPreferer,
+      couleurPeau: data.couleurPeau,
+      taille: data.taille,
+      poids: data.poids,
+      morphologie: data.morphologie,
+      genre: data.genre
+    })
+  });
+  if (!response.ok) {
+    throw new Error("Failed to fetch user details");
+  }
   return response.json();
 }

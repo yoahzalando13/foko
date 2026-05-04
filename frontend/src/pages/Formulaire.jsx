@@ -9,13 +9,14 @@ export default function Formulaire() {
   const [ageUser, setAgeUser] = useState("");
 
   const navigate = useNavigate();
+    
 
 
   const handleSubmit = async () => {
       try {
         const response = await formUser({ nomUser, prenomUser, ageUser });
         console.log("Form submission successful:", response);
-        navigate("/dashboard");
+        navigate("/formulairedetail");
       } catch (error) {
         console.error("Form submission failed:", error);
       }
@@ -48,6 +49,7 @@ export default function Formulaire() {
             onChange={(e) => setAgeUser(e.target.value)} />
         <button type="submit">Confirmer</button>
       </form>
+      <button onClick={() => navigate("/formulairedetail")}>Voir les détails</button>
     </div>
   );
 }

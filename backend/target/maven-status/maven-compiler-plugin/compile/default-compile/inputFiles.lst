@@ -2,12 +2,16 @@ D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\repository\UserRe
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\security\JwtService.java
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\service\impl\AuthServiceImpl.java
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\controller\AuthController.java
+D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\security\JwtFilter.java
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\security\SecurityConfig.java
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\service\UserService.java
+D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\model\UserDetail.java
+D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\service\UserDetailService.java
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\dto\LoginRequest.java
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\dto\AuthResponse.java
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\model\User.java
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\repository\UserConnexionRepository.java
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\BackendApplication.java
+D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\repository\UserDetailRepository.java
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\model\UserConnexion.java
 D:\JavaServerPages\Foko\backend\src\main\java\com\foko\backend\service\AuthService.java

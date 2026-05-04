@@ -1,50 +1,59 @@
 package com.foko.backend.controller;
+
 import java.util.Map;
+
 import com.foko.backend.dto.LoginRequest;
+import com.foko.backend.model.User;
 import com.foko.backend.model.UserConnexion;
+import com.foko.backend.model.UserDetail;
 import com.foko.backend.service.AuthService;
+import com.foko.backend.service.UserService;
+import com.foko.backend.service.UserDetailService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
-import com.foko.backend.model.User;
-import com.foko.backend.service.UserService;
-import com.foko.backend.security.JwtService;
-import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.http.ResponseCookie;
-import org.springframework.http.HttpHeaders;
-
 
 @RestController
 @RequestMapping("/auth")
-@CrossOrigin("*") // pour React
+@CrossOrigin("*")
 public class AuthController {
 
     @Autowired
     private AuthService authService;
+
     @Autowired
     private UserService userService;
-    @Autowired
-    private JwtService jwtService;
 
-    // 🔥 REGISTER API
+    @Autowired
+    private UserDetailService userDetailService;
+
+    // 🔥 REGISTER
     @PostMapping("/register")
     public UserConnexion register(@RequestBody UserConnexion user) {
         return authService.register(user);
     }
 
+    // 🔥 LOGIN
     @PostMapping("/login")
-public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+        String token = authService.login(request);
+        return ResponseEntity.ok(Map.of("token", token));
+    }
 
-    String token = authService.login(request);
-    System.err.println("Token generated: " + token); // Debug log
-    return ResponseEntity.ok(Map.of("token", token));
-}
+    // 🔥 CREATE USER (profil)
     @PostMapping("/user")
-public User createUser(@RequestBody User user, HttpServletRequest request) {
+    public User createUser(@RequestBody User user, Authentication auth) {
 
-    String token = request.getHeader("Authorization").substring(7);
-    String numero = jwtService.extractNumero(token);
+        String numero = auth.getName();
+        return userService.createUser(user, numero);
+    }
 
-    return userService.createUser(user, numero);
-}
+    // 🔥 CREATE USER DETAIL (CE QUE TU VEUX)
+        @PostMapping("/user-detail")
+        public UserDetail createUserDetail(Authentication auth,
+                                        @RequestBody UserDetail detail) {
+            return userDetailService.createUserDetail(auth, detail);
+        }
 }
