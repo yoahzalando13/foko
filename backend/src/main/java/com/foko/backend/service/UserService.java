@@ -68,7 +68,8 @@ public class UserService {
                     user.getId(),
                     user.getNomUser(),
                     user.getPrenomUser(),
-                    user.getAgeUser()
+                    user.getAgeUser(),
+                    user.getEtatUser().getLibelleEtatUser()
             ))
             .toList();
     }
@@ -95,7 +96,8 @@ public class UserService {
                     user.getId(),
                     user.getNomUser(),
                     user.getPrenomUser(),
-                    user.getAgeUser()
+                    user.getAgeUser(),
+                    user.getEtatUser().getLibelleEtatUser()
             ))
             .toList();
     }
@@ -122,7 +124,8 @@ public class UserService {
                     user.getId(),
                     user.getNomUser(),
                     user.getPrenomUser(),
-                    user.getAgeUser()
+                    user.getAgeUser(),
+                    user.getEtatUser().getLibelleEtatUser()
             ))
             .toList();
     }

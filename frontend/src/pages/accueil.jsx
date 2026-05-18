@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { getRecommendedUsers } from "../services/authServices";
 import { saveAgePreference } from "../services/PreferenceServices";
+import { sendCoupleRequest } from "../services/CoupleRequestServices";
+import { useNavigate } from "react-router-dom";
+
 
 export default function Accueil() {
   const [users, setUsers] = useState([]);
@@ -8,9 +11,23 @@ export default function Accueil() {
   const [message, setMessage] = useState("");
   const [erreur, setErreur] = useState("");
 
+    const Navigate = useNavigate();
+    
+    const handleSendCoupleRequest = async (receiverId) => {
+  try {
+    await sendCoupleRequest(receiverId);
+    alert("Demande envoyée avec succès");
+  } catch (error) {
+    console.error(error);
+    alert(error.message);
+  }
+};
+
+
   async function loadRecommendedUsers() {
     try {
       const data = await getRecommendedUsers();
+      console.log("DATA REÇUE :", data);
       setUsers(data);
     } catch (error) {
       console.error(error);
@@ -41,7 +58,9 @@ export default function Accueil() {
   return (
     <div>
       <h1>Accueil</h1>
-
+        <button type="button" onClick={() => Navigate("/demande")}>
+  Voir les demandes
+</button>
       <h2>Votre préférence</h2>
 
       <form onSubmit={handlePreferenceSubmit}>
@@ -64,17 +83,24 @@ export default function Accueil() {
       {users.length === 0 ? (
         <p>Aucune recommandation pour le moment.</p>
       ) : (
-        <ul>
-          {users.map((user) => (
-            <li key={user.id}>
-              <strong>
-                {user.prenomUser} {user.nomUser}
-              </strong>
-              <br />
-              Âge : {user.ageUser}
-            </li>
-          ))}
-        </ul>
+   <ul>
+  {users.map((user) => (
+    <li key={user.id}>
+      <strong>
+        {user.prenomUser} {user.nomUser}
+      </strong>
+      <br />
+      Âge : {user.ageUser}
+      <br />
+      État civil : {user.etatUser}
+      <br />
+
+      <button onClick={() => handleSendCoupleRequest(user.id)}>
+        Demander en couple
+      </button>
+    </li>
+  ))}
+</ul>
       )}
     </div>
   );

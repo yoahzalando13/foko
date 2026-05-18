@@ -23,6 +23,9 @@ public class User {
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private UserPreference userPreference;
 
+    @ManyToOne
+    @JoinColumn(name = "id_etat_user", nullable = false)
+    private EtatUser etatUser;
 
 
     public User() {}
@@ -73,6 +76,14 @@ public UserPreference getUserPreference() {
 
 public void setUserPreference(UserPreference userPreference) {
     this.userPreference = userPreference;
+}
+
+public EtatUser getEtatUser() {
+    return etatUser;
+}
+
+public void setEtatUser(EtatUser etatUser) {
+    this.etatUser = etatUser;
 }
 
 }

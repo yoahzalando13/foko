@@ -154,3 +154,15 @@ export async function getRecommendedUsers() {
 
   return await response.json();
 }
+export async function loadRecommendedUsers() {
+  try {
+    const data = await getRecommendedUsers();
+
+    console.log("DATA REÇUE :", data);
+
+    setUsers(data);
+  } catch (error) {
+    console.error(error);
+    setErreur("Impossible de charger les recommandations");
+  }
+}

@@ -2,7 +2,6 @@ package com.foko.backend.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import org.springframework.http.HttpMethod;
 
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -29,15 +28,18 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
-
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-
             .httpBasic(httpBasic -> httpBasic.disable())
             .formLogin(form -> form.disable())
 
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/auth/register", "/auth/login").permitAll()
+
+                .requestMatchers("/users/**").authenticated()
+                .requestMatchers("/preferences/**").authenticated()
+                .requestMatchers("/couple-requests/**").authenticated()
+
                 .anyRequest().authenticated()
             )
 

@@ -6,12 +6,14 @@ public class UserPublicResponse {
     private String nomUser;
     private String prenomUser;
     private int ageUser;
+    private String etatUser;
 
-    public UserPublicResponse(Long id, String nomUser, String prenomUser, int ageUser) {
+    public UserPublicResponse(Long id, String nomUser, String prenomUser, int ageUser, String etatUser) {
         this.id = id;
         this.nomUser = nomUser;
         this.prenomUser = prenomUser;
         this.ageUser = ageUser;
+        this.etatUser = etatUser;
     }
 
     public Long getId() {
@@ -29,4 +31,9 @@ public class UserPublicResponse {
     public int getAgeUser() {
         return ageUser;
     }
+
+    public String getEtatUser() {
+        return etatUser;
+    }
 }
+    
