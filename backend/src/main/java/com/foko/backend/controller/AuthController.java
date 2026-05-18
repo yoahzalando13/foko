@@ -9,6 +9,7 @@ import com.foko.backend.model.UserDetail;
 import com.foko.backend.service.AuthService;
 import com.foko.backend.service.UserService;
 import com.foko.backend.service.UserDetailService;
+import com.foko.backend.dto.CurrentUserResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -56,4 +57,12 @@ public class AuthController {
                                         @RequestBody UserDetail detail) {
             return userDetailService.createUserDetail(auth, detail);
         }
+
+    @GetMapping("/me")
+    public CurrentUserResponse getMe(Authentication auth) {
+        String numero = auth.getName();
+        return userService.getCurrentUser(numero);
+    }
+
+    
 }

@@ -78,3 +78,79 @@ export async function getUserDetails(data) {
   }
   return response.json();
 }
+
+export async function getCurrentUser() {
+  const token = localStorage.getItem("token");
+
+  console.log("Token retrieved from localStorage:", token);
+
+  const response = await fetch("http://localhost:8080/auth/me", {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  console.log(data);
+
+  if (!response.ok) {
+    throw new Error(data.message || "Erreur lors de la récupération de l'utilisateur");
+  }
+
+  return data;
+}
+
+export async function getAllUsers() {
+  const token = localStorage.getItem("token");
+  console.log("Token retrieved from localStorage:", token);
+  const response = await fetch(`http://localhost:8080/users`, {
+    method: "GET",
+    headers: { 
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    }
+  });
+  if (!response.ok) {
+    throw new Error("Failed to fetch all users");
+  }
+  return response.json();
+}
+export async function getPreferredUsers() {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch("http://localhost:8080/users/preferred", {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Erreur lors du chargement des utilisateurs préférés");
+  }
+
+  return data;
+}
+export async function getRecommendedUsers() {
+  const token = localStorage.getItem("token");
+
+  console.log("TOKEN POUR RECOMMANDATION :", token);
+
+  const response = await fetch("http://localhost:8080/users/recommended", {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(errorText || "Erreur serveur : " + response.status);
+  }
+
+  return await response.json();
+}

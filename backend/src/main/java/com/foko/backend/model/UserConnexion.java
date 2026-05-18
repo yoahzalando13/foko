@@ -53,4 +53,12 @@ public class UserConnexion {
     public void setMdpUser(String mdpUser) {
         this.mdpUser = mdpUser;
     }
+
+    public User getUser() {
+    return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
 }

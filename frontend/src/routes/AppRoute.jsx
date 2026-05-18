@@ -4,7 +4,7 @@ import Register from "../pages/register";
 import Login from "../pages/login";
 import Formulaire from "../pages/Formulaire";
 import FormulaireDetail from "../pages/formulairedetail";
-
+import Accueil from "../pages/accueil";
 
 export default function AppRoute() {
   return (
@@ -14,6 +14,7 @@ export default function AppRoute() {
       <Route path="/login" element={<Login />} />
       <Route path ="/formulaire" element={<Formulaire />} />
       <Route path="/formulairedetail" element={<FormulaireDetail />} />
+      <Route path="/accueil" element={<Accueil />} />
     </Routes>
   );
 }

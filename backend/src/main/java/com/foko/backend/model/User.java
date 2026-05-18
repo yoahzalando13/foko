@@ -20,6 +20,9 @@ public class User {
     @JoinColumn(name = "id")
     private UserConnexion userConnexion;
 
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private UserPreference userPreference;
+
 
 
     public User() {}
@@ -64,4 +67,12 @@ public UserConnexion getUserConnexion() {
 public void setUserConnexion(UserConnexion userConnexion) {
     this.userConnexion = userConnexion;
 }
+public UserPreference getUserPreference() {
+    return userPreference;
+}
+
+public void setUserPreference(UserPreference userPreference) {
+    this.userPreference = userPreference;
+}
+
 }

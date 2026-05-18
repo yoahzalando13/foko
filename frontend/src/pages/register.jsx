@@ -15,7 +15,7 @@ export default function Register() {
     try {
       await registerUser({ numeroUser, password });
 
-      // ⏳ attendre 5 secondes
+     
       setTimeout(() => {
         setLoading(false);
         setSuccess(true);

@@ -26,20 +26,24 @@ public class JwtFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain)
-                                    throws ServletException, IOException {
+            throws ServletException, IOException {
+
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            filterChain.doFilter(request, response);
+            return;
+        }
 
         String authHeader = request.getHeader("Authorization");
 
-        System.out.println("HEADER = " + authHeader); // debug
+        System.out.println("HEADER = " + authHeader);
 
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
-
             String token = authHeader.substring(7);
 
             String numero = jwtService.extractNumero(token);
 
             var authentication =
-                new UsernamePasswordAuthenticationToken(numero, null, List.of());
+                    new UsernamePasswordAuthenticationToken(numero, null, List.of());
 
             SecurityContextHolder.getContext().setAuthentication(authentication);
 
